@@ -1,0 +1,169 @@
+{
+  "updatedAtHkt": "2026-12-04 20:10:11 HKT",
+  "fx": {
+    "USD_HKD": 7.8339,
+    "USD_CNY": 6.6735,
+    "CNY_HKD": 1.1739,
+    "USD_KRW": 1319.7,
+    "AUD_USD": 0.6622,
+    "USD_TWD": 32.939
+  },
+  "commodities": {
+    "hf_OIL": {
+      "price": 90.51,
+      "prevClose": 92.94,
+      "changePct": -2.61,
+      "time": "2026-12-04 20:10:04",
+      "name": "布伦特原油"
+    },
+    "hf_CL": {
+      "price": 82.16,
+      "prevClose": 84.36,
+      "changePct": -2.61,
+      "time": "2026-12-04 20:10:04",
+      "name": "纽约原油"
+    },
+    "hf_NG": {
+      "price": 3.62,
+      "prevClose": 3.66,
+      "changePct": -1.09,
+      "time": "2026-12-04 20:10:04",
+      "name": "美国天然气"
+    }
+  },
+  "equities": {
+    "hk00883": {
+      "name": "中国海洋石油",
+      "code": "00883",
+      "price": 21.14,
+      "prevClose": 21.36,
+      "changePct": -1.03,
+      "floatMktCapYi": 9415.7463,
+      "totalMktCapYi": 10047.8323,
+      "currency": "HKD",
+      "time": "2026/12/04 16:08:18"
+    },
+    "sh600938": {
+      "name": "中国海油",
+      "code": "600938",
+      "price": 29.96,
+      "prevClose": 30.61,
+      "changePct": -2.12,
+      "floatMktCapYi": 895.8,
+      "totalMktCapYi": 14239.97,
+      "currency": "CNY",
+      "time": "20261204161455"
+    },
+    "hk00857": {
+      "name": "中国石油股份",
+      "code": "00857",
+      "price": 9.555,
+      "prevClose": 9.71,
+      "changePct": -1.6,
+      "floatMktCapYi": 2015.9999,
+      "totalMktCapYi": 17487.6544,
+      "currency": "HKD",
+      "time": "2026/12/04 16:08:18"
+    },
+    "sh601857": {
+      "name": "中国石油",
+      "code": "601857",
+      "price": 12.46,
+      "prevClose": 12.58,
+      "changePct": -0.95,
+      "floatMktCapYi": 20175.49,
+      "totalMktCapYi": 22804.41,
+      "currency": "CNY",
+      "time": "20261204161444"
+    },
+    "hk00386": {
+      "name": "中国石油化工股份",
+      "code": "00386",
+      "price": 4.405,
+      "prevClose": 4.455,
+      "changePct": -1.12,
+      "floatMktCapYi": 1042.92,
+      "totalMktCapYi": 5317.4728,
+      "currency": "HKD",
+      "time": "2026/12/04 16:08:18"
+    },
+    "sh600028": {
+      "name": "中国石化",
+      "code": "600028",
+      "price": 5.73,
+      "prevClose": 5.79,
+      "changePct": -1.04,
+      "floatMktCapYi": 5423.34,
+      "totalMktCapYi": 6916.94,
+      "currency": "CNY",
+      "time": "20261204161438"
+    },
+    "usXOM": {
+      "name": "埃克森美孚",
+      "code": "XOM.N",
+      "price": 161.37,
+      "prevClose": 163.06,
+      "changePct": -1.04,
+      "floatMktCapYi": 5876.08635,
+      "totalMktCapYi": 6582.64126,
+      "currency": "USD",
+      "time": "2026-12-03 16:07:11"
+    },
+    "usCVX": {
+      "name": "雪佛龙",
+      "code": "CVX.N",
+      "price": 212.33,
+      "prevClose": 215.67,
+      "changePct": -1.55,
+      "floatMktCapYi": 4123.92352,
+      "totalMktCapYi": 4143.09695,
+      "currency": "USD",
+      "time": "2026-12-03 16:07:11"
+    },
+    "usCOP": {
+      "name": "康菲石油",
+      "code": "COP.N",
+      "price": 137.51,
+      "prevClose": 140.68,
+      "changePct": -2.25,
+      "floatMktCapYi": 1624.2469,
+      "totalMktCapYi": 1625.82894,
+      "currency": "USD",
+      "time": "2026-12-03 16:07:11"
+    },
+    "usOXY": {
+      "name": "西方石油",
+      "code": "OXY.N",
+      "price": 55.0,
+      "prevClose": 56.08,
+      "changePct": -1.93,
+      "floatMktCapYi": 402.52522,
+      "totalMktCapYi": 549.94211,
+      "currency": "USD",
+      "time": "2026-12-03 16:07:11"
+    },
+    "usPBR": {
+      "name": "巴西石油公司",
+      "code": "PBR.N",
+      "price": 16.48,
+      "prevClose": 16.8,
+      "changePct": -1.9,
+      "floatMktCapYi": 170.77468,
+      "totalMktCapYi": 1062.03158,
+      "currency": "USD",
+      "time": "2026-12-03 16:07:11"
+    },
+    "hk00700": {
+      "name": "腾讯控股",
+      "code": "00700",
+      "price": 334.4,
+      "prevClose": 341.8,
+      "changePct": -2.17,
+      "floatMktCapYi": 30398.8264,
+      "totalMktCapYi": 30398.8264,
+      "currency": "HKD",
+      "time": "2026/12/04 16:08:18"
+    }
+  },
+  "intl": {}
+}

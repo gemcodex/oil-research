@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>石油與天然氣研究模型總控台｜即時股價、油氣行情與市值更新</title>
+  <meta name="description" content="石油與天然氣公司估值與盈利研究總控台：涵蓋中海油 00883、中石油 00857、ExxonMobil、Chevron、ConocoPhillips、Occidental 與 Petrobras 即時股價、A+H 實算市值與油價敏感度模型。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="油企模型" />
+  <meta name="theme-color" content="#0f2942" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./assets/research-ui.css" />
+  <style>
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .hub-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .hub-card h3 {
+      margin: 6px 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hub-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+    .hub-live-box {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hub-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .search-box-input {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <h1>石油與天然氣研究模型總控台</h1>
+        <span class="badge-tag">7 隻油企 · 即時油價與市值</span>
+      </div>
+      <div class="nav-actions">
+        <a href="https://gemcodex.github.io/hkex-buyback-monitor/" class="nav-link">港股回購監察 App ↗</a>
+        <button type="button" class="nav-btn" id="btn-refresh">刷新即時股價・市值</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-banner">
+      <div>
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">正在連線港股、A股、美股、原油天然氣期貨與匯率即時接口…</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:12px;">
+        <label style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="chk-auto" checked />
+          <span>每 60 秒自動刷新</span>
+        </label>
+        <span>A+H 雙重上市同時顯示「A+H 實算總市值」與「H股口徑市值」</span>
+      </div>
+    </div>
+
+    <!-- Live Energy & FX Strip -->
+    <section class="macro-strip" id="macro-strip" aria-label="全球原油、天然氣與匯率即時行情"></section>
+
+    <!-- Model Cards -->
+    <section>
+      <div class="hub-grid" id="models-grid"></div>
+    </section>
+
+    <!-- 7 Oil & Gas Stocks Live Matrix -->
+    <section class="card">
+      <div class="search-row">
+        <div>
+          <h2 style="margin-bottom:2px;">核心覆蓋油氣公司 (7 隻) · 即時股價、A+H 實算市值與 2026Q3 業績總表</h2>
+          <p class="card-sub" style="margin:0;">支援搜尋代號或名稱；點擊右側按鈕直接進入該油企專屬互動估值模型。</p>
+        </div>
+        <input type="search" id="stock-search" class="search-box-input" placeholder="搜尋油企代號或名稱（如 00883、00857、中海油、中石油、XOM、OXY）" />
+      </div>
+
+      <div class="table-wrap hide-mobile-table">
+        <table class="data-table" id="stocks-table"></table>
+      </div>
+      <div class="mobile-cards" id="stocks-cards"></div>
+    </section>
+  </main>
+
+  <script src="./assets/live-quotes.js"></script>
+  <script>
+    (function () {
+      const MODEL_CARDS = [
+        {
+          badge: "油氣旗艦 v34", badgeCls: "",
+          title: "中海油 CNOOC Research v34 (00883.HK)",
+          desc: "Brent $50–120 確定性盈利與五級暴利稅模型、每萬股每日盈利派息、2022Q1–2026Q3 19季核實資料庫與六大油企即時市值橫向對比。",
+          leadSpec: { qt: "hk00883", aShare: "sh600938" }, leadLabel: "00883 中海油",
+          href: "./oil/index.html"
+        },
+        {
+          badge: "六大油企引擎", badgeCls: "",
+          title: "Global Oil Earnings Lab（六大油企 26E–28E 預測）",
+          desc: "三組獨立油氣滑桿（Brent、Henry Hub、國際 LNG），整合 0883、XOM、CVX、COP、OXY、PBR 最新 Business Plan 與即時市值 FCF Yield。",
+          leadSpec: { qt: "usXOM" }, leadLabel: "XOM 埃克森美孚",
+          href: "./oil/earnings-lab.html"
+        },
+        {
+          badge: "中石油互動模型", badgeCls: "",
+          title: "中國石油 (00857.HK) 油價敏感度與派息模型",
+          desc: "Brent $60–120 實現油價、暴利稅與匯率互動計算器，支援即時 H/A 股價與市值更新，對照 2026 9M IFRS 歸母淨利 1,557.8 億 RMB。",
+          leadSpec: { qt: "hk00857", aShare: "sh601857" }, leadLabel: "00857 中國石油",
+          href: "./oil/petrochina/index.html"
+        },
+        {
+          badge: "專題深度報告", badgeCls: "",
+          title: "全球上游油企 Brent $85 研究 & OXY 頁岩油四季分析",
+          desc: "跨國油企統一 IFRS 調整與頁岩油單井經濟性拆解，頂部配備即時油價、即時股價與市值追蹤列。",
+          leadSpec: { qt: "usOXY" }, leadLabel: "OXY 西方石油",
+          href: "./oil/brent85.html",
+          altHref: "./oil/oxy-2025.html", altLabel: "OXY 頁岩油報告 ↗"
+        },
+        {
+          badge: "iPhone PWA App", badgeCls: "teal",
+          title: "港股回購監察 App（HKEX 主板即時市值版）",
+          desc: "自動抓取港交所每日主板股份購回報告，整合逐隻回購股即時股價、即時總市值、當日回購佔市值比例 (bps)，一鍵匯出標準 6 分頁中文 Excel。",
+          leadSpec: { qt: "hk00700" }, leadLabel: "00700 騰訊示範",
+          href: "https://gemcodex.github.io/hkex-buyback-monitor/", external: true,
+          repoHref: "https://github.com/gemcodex/hkex-buyback-monitor"
+        }
+      ];
+
+      const STOCKS = [
+        { sec: "石油與天然氣", code: "00883.HK", name: "中國海洋石油", spec: { qt: "hk00883", aShare: "sh600938" }, period: "2026 9M", metric: "歸母 RMB 1,191.2億 (+16.8%) · 淨現金 2,628億", link: "./oil/index.html" },
+        { sec: "石油與天然氣", code: "00857.HK", name: "中國石油股份", spec: { qt: "hk00857", aShare: "sh601857" }, period: "2026 9M", metric: "IFRS 歸母 RMB 1,557.8億 (+21.9%) · Q3 518.4億", link: "./oil/petrochina/index.html" },
+        { sec: "石油與天然氣", code: "XOM", name: "ExxonMobil", spec: { qt: "usXOM" }, period: "2026 Q3", metric: "Q3 調整後淨利 US$17.5B · FCF US$19.1B", link: "./oil/earnings-lab.html" },
+        { sec: "石油與天然氣", code: "CVX", name: "Chevron", spec: { qt: "usCVX" }, period: "2026 Q3", metric: "Q3 調整後淨利 US$10.4B · FCF US$12.0B", link: "./oil/earnings-lab.html" },
+        { sec: "石油與天然氣", code: "COP", name: "ConocoPhillips", spec: { qt: "usCOP" }, period: "2026 Q3", metric: "Q3 調整後淨利 US$3.9B · 股息上調 11%", link: "./oil/earnings-lab.html" },
+        { sec: "石油與天然氣", code: "OXY", name: "Occidental", spec: { qt: "usOXY" }, period: "2026 Q3", metric: "Q3 調整後持續經營 EPS $1.91 · 售 OxyChem 減債", link: "./oil/oxy-2025.html" },
+        { sec: "石油與天然氣", code: "PBR", name: "Petrobras", spec: { qt: "usPBR" }, period: "2026 Q3", metric: "Q3 剔除一次性淨利 US$9.3B · CFO US$12.0B", link: "./oil/earnings-lab.html" }
+      ];
+
+      let query = "";
+
+      function renderMacro() {
+        const cm = LiveMarket.state.commodities;
+        const fx = LiveMarket.state.fx;
+        const dot = document.getElementById("status-dot");
+        const st = document.getElementById("status-text");
+        dot.className = `dot ${LiveMarket.state.liveOk ? "ok" : ""}`;
+        st.textContent = LiveMarket.state.liveOk
+          ? `全球油企即時股價・市值・油氣期貨已更新 (${LiveMarket.state.updatedAtHkt})`
+          : `基準快照模式 (${LiveMarket.state.updatedAtHkt || "離線備援"})`;
+
+        const macroList = [
+          { label: "Brent 原油", obj: cm["hf_OIL"], fmt: (v) => `$${v.toFixed(2)}/bbl` },
+          { label: "WTI 原油", obj: cm["hf_CL"], fmt: (v) => `$${v.toFixed(2)}/bbl` },
+          { label: "Henry Hub 氣", obj: cm["hf_NG"], fmt: (v) => `$${v.toFixed(2)}/mcf` },
+          { label: "即時匯率", custom: `CNY/HKD ${fx.CNY_HKD.toFixed(4)}`, sub: `USD/HKD ${fx.USD_HKD.toFixed(2)} · USD/CNY ${fx.USD_CNY.toFixed(2)}` }
+        ];
+
+        document.getElementById("macro-strip").innerHTML = macroList.map((m) => {
+          if (m.custom) {
+            return `<div class="macro-card"><div class="macro-label"><span>${m.label}</span><span>FX</span></div><div class="macro-val" style="font-size:14.5px;">${m.custom}</div><div style="font-size:11px;color:var(--text-muted);">${m.sub}</div></div>`;
+          }
+          const p = m.obj ? m.obj.price : null;
+          const c = m.obj ? m.obj.changePct : 0;
+          const cls = c > 0 ? "up" : c < 0 ? "down" : "flat";
+          return `<div class="macro-card">
+            <div class="macro-label"><span>${m.label}</span><span class="${cls}">${c > 0 ? "+" : ""}${c.toFixed(2)}%</span></div>
+            <div class="macro-val">${p ? m.fmt(p) : "—"}</div>
+          </div>`;
+        }).join("");
+      }
+
+      function renderCards() {
+        document.getElementById("models-grid").innerHTML = MODEL_CARDS.map((c) => {
+          const st = LiveMarket.getStock(c.leadSpec);
+          let liveHtml = `<span class="flat">載入即時報價…</span>`;
+          if (st) {
+            const cls = st.changePct > 0 ? "up" : st.changePct < 0 ? "down" : "flat";
+            liveHtml = `<span><strong>${c.leadLabel}</strong> ${LiveMarket.formatPrice(st.price, st.currency)} <span class="${cls}">(${st.changePct >= 0 ? "+" : ""}${st.changePct.toFixed(2)}%)</span></span><span>${st.mktCapDisplay}</span>`;
+          }
+          const targetAttr = c.external ? 'target="_blank" rel="noopener"' : "";
+          return `<article class="hub-card">
+            <div>
+              <span class="pill ${c.badgeCls || ""}">${c.badge}</span>
+              <h3>${c.title}</h3>
+              <p class="hub-desc">${c.desc}</p>
+            </div>
+            <div>
+              <div class="hub-live-box" style="margin-bottom:10px;">${liveHtml}</div>
+              <div class="hub-actions">
+                <a class="btn-link" href="${c.href}" ${targetAttr}>${c.external ? "開啟線上 App ↗" : "開啟互動模型 →"}</a>
+                ${c.altHref ? `<a class="btn-link sec" href="${c.altHref}">${c.altLabel}</a>` : ""}
+                ${c.repoHref ? `<a class="btn-link sec" href="${c.repoHref}" target="_blank" rel="noopener">GitHub 源碼</a>` : ""}
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      function renderStocks() {
+        const q = query.trim().toLowerCase();
+        const filtered = STOCKS.filter((s) =>
+          !q ||
+          s.code.toLowerCase().includes(q) ||
+          s.name.toLowerCase().includes(q) ||
+          s.sec.toLowerCase().includes(q)
+        );
+
+        document.getElementById("stocks-table").innerHTML = `
+          <thead>
+            <tr>
+              <th>代碼 / 公司名稱</th>
+              <th>板塊</th>
+              <th>即時股價</th>
+              <th>即日升跌</th>
+              <th>即時市值（A+H 實算 / H口徑 / 原幣）</th>
+              <th>折合美元市值</th>
+              <th>最新核實業績截點 (${filtered.length} 隻)</th>
+              <th>模型連結</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((s) => {
+              const info = LiveMarket.getStock(s.spec);
+              const priceStr = info ? LiveMarket.formatPrice(info.price, info.currency) : "—";
+              const chg = info ? info.changePct : 0;
+              const cls = chg > 0 ? "up" : chg < 0 ? "down" : "flat";
+              const mcapStr = info ? info.mktCapDisplay : "—";
+              const usdStr = info && info.mktCapUsdB ? `US$${info.mktCapUsdB.toFixed(1)}B` : "—";
+              return `<tr>
+                <td><strong>${s.code}</strong> ${s.name}</td>
+                <td><span class="pill">${s.sec}</span></td>
+                <td><strong>${priceStr}</strong></td>
+                <td class="${cls}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</td>
+                <td><strong>${mcapStr}</strong></td>
+                <td>${usdStr}</td>
+                <td style="text-align:left;font-size:12px;color:var(--text-sec);"><strong>[${s.period}]</strong> ${s.metric}</td>
+                <td><a class="btn-link" href="${s.link}">開啟模型</a></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        `;
+
+        document.getElementById("stocks-cards").innerHTML = filtered.map((s) => {
+          const info = LiveMarket.getStock(s.spec);
+          const priceStr = info ? LiveMarket.formatPrice(info.price, info.currency) : "—";
+          const chg = info ? info.changePct : 0;
+          const cls = chg > 0 ? "up" : chg < 0 ? "down" : "flat";
+          return `<div class="m-card">
+            <div class="m-card-top">
+              <div><strong>${s.code} ${s.name}</strong> <span class="pill">${s.sec}</span></div>
+              <div><strong>${priceStr}</strong> <span class="${cls}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span></div>
+            </div>
+            <div style="font-size:12px;margin-bottom:6px;">即時市值：<strong>${info ? info.mktCapDisplay : "—"}</strong></div>
+            <div style="font-size:12px;color:var(--text-sec);margin-bottom:8px;">[${s.period}] ${s.metric}</div>
+            <a class="btn-link" href="${s.link}">開啟互動模型 →</a>
+          </div>`;
+        }).join("");
+      }
+
+      async function refreshAll() {
+        const syms = [
+          "hk00883", "sh600938", "hk00857", "sh601857",
+          "usXOM", "usCVX", "usCOP", "usOXY", "usPBR",
+          "hk00700", "hf_OIL", "hf_CL", "hf_NG"
+        ];
+        await LiveMarket.refresh(syms, "./data/market-snapshot.json");
+        renderMacro();
+        renderCards();
+        renderStocks();
+      }
+
+      document.getElementById("stock-search").addEventListener("input", (e) => {
+        query = e.target.value;
+        renderStocks();
+      });
+
+      document.getElementById("btn-refresh").addEventListener("click", refreshAll);
+
+      refreshAll();
+      setInterval(() => {
+        if (document.getElementById("chk-auto").checked && document.visibilityState === "visible") {
+          refreshAll();
+        }
+      }, 60000);
+    })();
+  </script>
+</body>
+</html>

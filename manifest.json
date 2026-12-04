@@ -1,0 +1,17 @@
+{
+  "name": "石油與天然氣研究模型",
+  "short_name": "油企模型",
+  "description": "中海油 00883、中石油 00857、六大油企盈利預測、Brent $85 與 OXY 即時股價與市值模型",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f2942",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
