@@ -1,5 +1,5 @@
 {
-  "updatedAtHkt": "2026-12-24 09:52:56 HKT",
+  "updatedAtHkt": "2026-12-24 10:41:23 HKT",
   "fx": {
     "USD_HKD": 7.8358,
     "USD_CNY": 6.7114,
@@ -10,24 +10,24 @@
   },
   "commodities": {
     "hf_OIL": {
-      "price": 88.32,
+      "price": 88.23,
       "prevClose": 88.45,
-      "changePct": -0.15,
-      "time": "2026-12-24 09:51:32",
+      "changePct": -0.25,
+      "time": "2026-12-24 10:40:55",
       "name": "布伦特原油"
     },
     "hf_CL": {
-      "price": 81.29,
+      "price": 81.17,
       "prevClose": 81.29,
-      "changePct": 0.0,
-      "time": "2026-12-24 09:51:49",
+      "changePct": -0.15,
+      "time": "2026-12-24 10:40:58",
       "name": "纽约原油"
     },
     "hf_NG": {
-      "price": 2.37,
+      "price": 2.35,
       "prevClose": 2.37,
-      "changePct": 0.0,
-      "time": "2026-12-24 09:50:00",
+      "changePct": -0.84,
+      "time": "2026-12-24 10:40:24",
       "name": "美国天然气"
     }
   },
@@ -35,68 +35,68 @@
     "hk00883": {
       "name": "中国海洋石油",
       "code": "00883",
-      "price": 21.88,
+      "price": 21.84,
       "prevClose": 22.06,
-      "changePct": -0.82,
-      "floatMktCapYi": 9745.3419,
-      "totalMktCapYi": 10399.5539,
+      "changePct": -1.0,
+      "floatMktCapYi": 9727.526,
+      "totalMktCapYi": 10380.542,
       "currency": "HKD",
-      "time": "2026/12/24 09:37:46"
+      "time": "2026/12/24 10:26:06"
     },
     "sh600938": {
       "name": "中国海油",
       "code": "600938",
-      "price": 30.69,
+      "price": 30.59,
       "prevClose": 30.83,
-      "changePct": -0.45,
-      "floatMktCapYi": 917.63,
-      "totalMktCapYi": 14586.94,
+      "changePct": -0.78,
+      "floatMktCapYi": 914.64,
+      "totalMktCapYi": 14539.41,
       "currency": "CNY",
-      "time": "20261224095254"
+      "time": "20261224104121"
     },
     "hk00857": {
       "name": "中国石油股份",
       "code": "00857",
-      "price": 9.675,
+      "price": 9.715,
       "prevClose": 9.7,
-      "changePct": -0.26,
-      "floatMktCapYi": 2041.3186,
-      "totalMktCapYi": 17707.2796,
+      "changePct": 0.15,
+      "floatMktCapYi": 2049.7581,
+      "totalMktCapYi": 17780.488,
       "currency": "HKD",
-      "time": "2026/12/24 09:37:42"
+      "time": "2026/12/24 10:26:20"
     },
     "sh601857": {
       "name": "中国石油",
       "code": "601857",
-      "price": 12.62,
+      "price": 12.63,
       "prevClose": 12.78,
-      "changePct": -1.25,
-      "floatMktCapYi": 20434.57,
-      "totalMktCapYi": 23097.25,
+      "changePct": -1.17,
+      "floatMktCapYi": 20450.76,
+      "totalMktCapYi": 23115.55,
       "currency": "CNY",
-      "time": "20261224095252"
+      "time": "20261224104122"
     },
     "hk00386": {
       "name": "中国石油化工股份",
       "code": "00386",
-      "price": 4.645,
+      "price": 4.62,
       "prevClose": 4.64,
-      "changePct": 0.11,
-      "floatMktCapYi": 1099.742,
-      "totalMktCapYi": 5607.1876,
+      "changePct": -0.43,
+      "floatMktCapYi": 1093.823,
+      "totalMktCapYi": 5577.0089,
       "currency": "HKD",
-      "time": "2026/12/24 09:37:38"
+      "time": "2026/12/24 10:26:18"
     },
     "sh600028": {
       "name": "中国石化",
       "code": "600028",
-      "price": 5.77,
+      "price": 5.79,
       "prevClose": 5.88,
-      "changePct": -1.87,
-      "floatMktCapYi": 5461.2,
-      "totalMktCapYi": 6965.23,
+      "changePct": -1.53,
+      "floatMktCapYi": 5480.13,
+      "totalMktCapYi": 6989.37,
       "currency": "CNY",
-      "time": "20261224095252"
+      "time": "20261224104119"
     },
     "usXOM": {
       "name": "埃克森美孚",
@@ -156,13 +156,13 @@
     "hk00700": {
       "name": "腾讯控股",
       "code": "00700",
-      "price": 361.2,
+      "price": 357.0,
       "prevClose": 360.6,
-      "changePct": 0.17,
-      "floatMktCapYi": 32835.096,
-      "totalMktCapYi": 32835.096,
+      "changePct": -1.0,
+      "floatMktCapYi": 32453.2926,
+      "totalMktCapYi": 32453.2926,
       "currency": "HKD",
-      "time": "2026/12/24 09:37:54"
+      "time": "2026/12/24 10:26:20"
     }
   },
   "intl": {}
