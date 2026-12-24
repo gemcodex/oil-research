@@ -1,5 +1,5 @@
 {
-  "updatedAtHkt": "2026-12-24 14:47:06 HKT",
+  "updatedAtHkt": "2026-12-24 15:56:57 HKT",
   "fx": {
     "USD_HKD": 7.8358,
     "USD_CNY": 6.7114,
@@ -10,24 +10,24 @@
   },
   "commodities": {
     "hf_OIL": {
-      "price": 87.69,
+      "price": 87.74,
       "prevClose": 88.45,
-      "changePct": -0.86,
-      "time": "2026-12-24 14:47:00",
+      "changePct": -0.8,
+      "time": "2026-12-24 15:55:56",
       "name": "布伦特原油"
     },
     "hf_CL": {
-      "price": 80.77,
+      "price": 80.81,
       "prevClose": 81.29,
-      "changePct": -0.64,
-      "time": "2026-12-24 14:46:50",
+      "changePct": -0.59,
+      "time": "2026-12-24 15:56:00",
       "name": "纽约原油"
     },
     "hf_NG": {
       "price": 2.35,
       "prevClose": 2.37,
       "changePct": -0.84,
-      "time": "2026-12-24 14:45:47",
+      "time": "2026-12-24 15:55:42",
       "name": "美国天然气"
     }
   },
@@ -46,13 +46,13 @@
     "sh600938": {
       "name": "中国海油",
       "code": "600938",
-      "price": 30.38,
+      "price": 30.43,
       "prevClose": 30.83,
-      "changePct": -1.46,
-      "floatMktCapYi": 908.36,
-      "totalMktCapYi": 14439.6,
+      "changePct": -1.3,
+      "floatMktCapYi": 909.86,
+      "totalMktCapYi": 14463.36,
       "currency": "CNY",
-      "time": "20261224144703"
+      "time": "20261224155653"
     },
     "hk00857": {
       "name": "中国石油股份",
@@ -68,13 +68,13 @@
     "sh601857": {
       "name": "中国石油",
       "code": "601857",
-      "price": 12.52,
+      "price": 12.51,
       "prevClose": 12.78,
-      "changePct": -2.03,
-      "floatMktCapYi": 20272.64,
-      "totalMktCapYi": 22914.23,
+      "changePct": -2.11,
+      "floatMktCapYi": 20256.45,
+      "totalMktCapYi": 22895.92,
       "currency": "CNY",
-      "time": "20261224144704"
+      "time": "20261224155649"
     },
     "hk00386": {
       "name": "中国石油化工股份",
@@ -96,7 +96,7 @@
       "floatMktCapYi": 5442.27,
       "totalMktCapYi": 6941.08,
       "currency": "CNY",
-      "time": "20261224144701"
+      "time": "20261224155640"
     },
     "usXOM": {
       "name": "埃克森美孚",
