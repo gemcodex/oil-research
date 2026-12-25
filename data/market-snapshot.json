@@ -1,5 +1,5 @@
 {
-  "updatedAtHkt": "2026-12-25 18:36:39 HKT",
+  "updatedAtHkt": "2026-12-25 22:51:21 HKT",
   "fx": {
     "USD_HKD": 7.8381,
     "USD_CNY": 6.6887,
@@ -148,7 +148,7 @@
       "price": 16.38,
       "prevClose": 16.35,
       "changePct": 0.18,
-      "floatMktCapYi": 157.38805,
+      "floatMktCapYi": 156.43802,
       "totalMktCapYi": 1055.58721,
       "currency": "USD",
       "time": "2026-12-24 13:02:55"
