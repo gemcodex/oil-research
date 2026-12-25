@@ -1,5 +1,5 @@
 {
-  "updatedAtHkt": "2026-12-25 11:41:17 HKT",
+  "updatedAtHkt": "2026-12-25 12:44:53 HKT",
   "fx": {
     "USD_HKD": 7.8381,
     "USD_CNY": 6.6887,
@@ -52,7 +52,7 @@
       "floatMktCapYi": 922.12,
       "totalMktCapYi": 14658.24,
       "currency": "CNY",
-      "time": "20261225114116"
+      "time": "20261225120546"
     },
     "hk00857": {
       "name": "中国石油股份",
@@ -74,7 +74,7 @@
       "floatMktCapYi": 20499.34,
       "totalMktCapYi": 23170.46,
       "currency": "CNY",
-      "time": "20261225114107"
+      "time": "20261225120537"
     },
     "hk00386": {
       "name": "中国石油化工股份",
@@ -96,7 +96,7 @@
       "floatMktCapYi": 5508.53,
       "totalMktCapYi": 7025.58,
       "currency": "CNY",
-      "time": "20261225114058"
+      "time": "20261225120528"
     },
     "usXOM": {
       "name": "埃克森美孚",
