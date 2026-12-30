@@ -1,5 +1,5 @@
 {
-  "updatedAtHkt": "2026-12-30 16:48:57 HKT",
+  "updatedAtHkt": "2026-12-30 17:41:29 HKT",
   "fx": {
     "USD_HKD": 7.8386,
     "USD_CNY": 6.6822,
@@ -10,24 +10,24 @@
   },
   "commodities": {
     "hf_OIL": {
-      "price": 86.17,
+      "price": 85.84,
       "prevClose": 87.18,
-      "changePct": -1.16,
-      "time": "2026-12-30 16:47:59",
+      "changePct": -1.54,
+      "time": "2026-12-30 17:41:00",
       "name": "布伦特原油"
     },
     "hf_CL": {
-      "price": 78.09,
+      "price": 77.72,
       "prevClose": 78.93,
-      "changePct": -1.06,
-      "time": "2026-12-30 16:47:56",
+      "changePct": -1.53,
+      "time": "2026-12-30 17:41:05",
       "name": "纽约原油"
     },
     "hf_NG": {
       "price": 2.15,
       "prevClose": 2.17,
       "changePct": -0.92,
-      "time": "2026-12-30 16:47:51",
+      "time": "2026-12-30 17:40:55",
       "name": "美国天然气"
     }
   },
