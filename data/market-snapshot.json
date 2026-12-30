@@ -1,33 +1,33 @@
 {
-  "updatedAtHkt": "2026-12-30 05:48:04 HKT",
+  "updatedAtHkt": "2026-12-30 09:52:04 HKT",
   "fx": {
-    "USD_HKD": 7.8383,
-    "USD_CNY": 6.6916,
-    "CNY_HKD": 1.1714,
-    "USD_KRW": 1338.6,
-    "AUD_USD": 0.6506,
-    "USD_TWD": 33.112
+    "USD_HKD": 7.8386,
+    "USD_CNY": 6.6822,
+    "CNY_HKD": 1.1731,
+    "USD_KRW": 1331.34,
+    "AUD_USD": 0.6503,
+    "USD_TWD": 33.052
   },
   "commodities": {
     "hf_OIL": {
-      "price": 86.88,
-      "prevClose": 87.99,
-      "changePct": -1.26,
-      "time": "2026-12-30 05:47:00",
+      "price": 86.58,
+      "prevClose": 87.18,
+      "changePct": -0.69,
+      "time": "2026-12-30 09:51:04",
       "name": "布伦特原油"
     },
     "hf_CL": {
-      "price": 78.73,
-      "prevClose": 79.89,
-      "changePct": -1.45,
-      "time": "2026-12-30 05:46:59",
+      "price": 78.45,
+      "prevClose": 78.93,
+      "changePct": -0.61,
+      "time": "2026-12-30 09:51:00",
       "name": "纽约原油"
     },
     "hf_NG": {
-      "price": 2.18,
-      "prevClose": 2.22,
-      "changePct": -1.8,
-      "time": "2026-12-30 05:46:57",
+      "price": 2.17,
+      "prevClose": 2.17,
+      "changePct": 0.0,
+      "time": "2026-12-30 09:50:45",
       "name": "美国天然气"
     }
   },
@@ -35,68 +35,68 @@
     "hk00883": {
       "name": "中国海洋石油",
       "code": "00883",
-      "price": 22.1,
-      "prevClose": 22.08,
-      "changePct": 0.09,
-      "floatMktCapYi": 9843.3298,
-      "totalMktCapYi": 10504.1198,
+      "price": 21.9,
+      "prevClose": 22.1,
+      "changePct": -0.9,
+      "floatMktCapYi": 9754.2499,
+      "totalMktCapYi": 10409.0599,
       "currency": "HKD",
-      "time": "2026/12/29 16:08:06"
+      "time": "2026/12/30 09:36:58"
     },
     "sh600938": {
       "name": "中国海油",
       "code": "600938",
-      "price": 31.09,
-      "prevClose": 31.14,
-      "changePct": -0.16,
-      "floatMktCapYi": 929.59,
-      "totalMktCapYi": 14777.06,
+      "price": 31.02,
+      "prevClose": 31.09,
+      "changePct": -0.23,
+      "floatMktCapYi": 927.5,
+      "totalMktCapYi": 14743.79,
       "currency": "CNY",
-      "time": "20261229161444"
+      "time": "20261230095159"
     },
     "hk00857": {
       "name": "中国石油股份",
       "code": "00857",
-      "price": 9.865,
-      "prevClose": 9.85,
-      "changePct": 0.15,
-      "floatMktCapYi": 2081.4065,
-      "totalMktCapYi": 18055.0195,
+      "price": 9.785,
+      "prevClose": 9.865,
+      "changePct": -0.81,
+      "floatMktCapYi": 2064.5274,
+      "totalMktCapYi": 17908.6027,
       "currency": "HKD",
-      "time": "2026/12/29 16:08:06"
+      "time": "2026/12/30 09:36:59"
     },
     "sh601857": {
       "name": "中国石油",
       "code": "601857",
-      "price": 12.8,
-      "prevClose": 12.89,
-      "changePct": -0.7,
-      "floatMktCapYi": 20726.03,
-      "totalMktCapYi": 23426.69,
+      "price": 12.85,
+      "prevClose": 12.8,
+      "changePct": 0.39,
+      "floatMktCapYi": 20806.99,
+      "totalMktCapYi": 23518.2,
       "currency": "CNY",
-      "time": "20261229161458"
+      "time": "20261230095201"
     },
     "hk00386": {
       "name": "中国石油化工股份",
       "code": "00386",
       "price": 4.68,
-      "prevClose": 4.66,
-      "changePct": 0.43,
+      "prevClose": 4.68,
+      "changePct": 0.0,
       "floatMktCapYi": 1108.0285,
       "totalMktCapYi": 5649.4376,
       "currency": "HKD",
-      "time": "2026/12/29 16:08:10"
+      "time": "2026/12/30 09:36:49"
     },
     "sh600028": {
       "name": "中国石化",
       "code": "600028",
-      "price": 5.83,
-      "prevClose": 5.88,
-      "changePct": -0.85,
-      "floatMktCapYi": 5517.99,
-      "totalMktCapYi": 7037.65,
+      "price": 5.93,
+      "prevClose": 5.83,
+      "changePct": 1.72,
+      "floatMktCapYi": 5612.64,
+      "totalMktCapYi": 7158.37,
       "currency": "CNY",
-      "time": "20261229161450"
+      "time": "20261230095201"
     },
     "usXOM": {
       "name": "埃克森美孚",
@@ -156,13 +156,13 @@
     "hk00700": {
       "name": "腾讯控股",
       "code": "00700",
-      "price": 348.2,
-      "prevClose": 351.8,
-      "changePct": -1.02,
-      "floatMktCapYi": 31653.3234,
-      "totalMktCapYi": 31653.3234,
+      "price": 352.2,
+      "prevClose": 348.2,
+      "changePct": 1.15,
+      "floatMktCapYi": 32016.9458,
+      "totalMktCapYi": 32016.9458,
       "currency": "HKD",
-      "time": "2026/12/29 16:08:11"
+      "time": "2026/12/30 09:36:58"
     }
   },
   "intl": {}
